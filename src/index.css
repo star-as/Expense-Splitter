@@ -1,0 +1,77 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+
+  /* SplitZy Brand Colours */
+  --primary: #8B78B8;
+  --primary-hover: #7764A5;
+  --secondary: #DCD3EF;
+
+  --background: #F8F6FA;
+  --surface: #FFFFFF;
+
+  --text-primary: #403450;
+  --text-secondary: #81798C;
+
+  --border: #EAE5F0;
+
+  --success: #6FA58A;
+  --error: #D77D85;
+
+  color: var(--text-primary);
+  background: var(--background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Receipt slip: torn bottom edge on the balance card */
+.slip {
+  background: #403450;
+  color: #fff;
+  padding: 28px 28px 38px;
+  border-radius: 20px 20px 0 0;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #403450;
+  outline-offset: 2px;
+}
+
+button:disabled { cursor: default; }

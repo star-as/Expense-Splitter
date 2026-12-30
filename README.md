@@ -1,29 +1,44 @@
-# SplitZy — Every Split, Sorted.
+# SplitZy
 
-## Project Overview
+**Every Split, Sorted.** Expense sharing for hostel rooms, mess tables, trips and clubs, built for IIT Roorkee students.
 
-SplitZy is a full-stack expense-sharing web application designed for IIT Roorkee students and hostel communities. It aims to make managing shared expenses easier across hostel rooms, mess groups, trips, and club events.
+**Live app:** https://splitzy-rho-khaki.vercel.app
 
-Users will be able to create groups, record shared expenses, track individual balances, and settle outstanding dues with minimal transactions.
+## Features
+- Email sign-up and login
+- Groups with email invitations to registered users (accept or decline), admin and member roles, leaving a group
+- Expenses split equally, by exact amounts or by percentage, with history and deletion
+- Group balances and simplified settle-up suggestions
+- Payments recorded as pending until the receiver confirms
+- Dashboard with spending charts, responsive on phones
 
-## Proposed Tech Stack
+## Tech stack
+React, TypeScript, Vite, Tailwind CSS, Recharts, Lucide icons and Supabase (PostgreSQL, Auth, Row Level Security).
 
-- **Frontend:** React, TypeScript, Vite
-- **Styling:** Tailwind CSS
-- **Backend & Database:** Supabase (PostgreSQL)
-- **Authentication:** Supabase Auth
-- **Deployment:** Vercel
+## How it works
+- **Security:** Row Level Security limits reads to your own groups. Expenses, payments and memberships are written through database functions that check permissions.
+- **Atomic saves:** an expense and its shares are saved in one transaction.
+- **Rounding:** leftover paise are distributed so shares add up to the total.
+- **Balance:** amount paid - your shares + confirmed payments sent - confirmed payments received.
+- **Settle-up:** a greedy method matches the largest debtor with the largest creditor. It needs at most n-1 payments, though not always the fewest possible.
 
-## Proposed Implementation Plan
+## Run locally
+1. Create a Supabase project, enable email authentication and run `database/setup.sql` in the SQL Editor.
+2. Create `.env.local` with your project's values:
 
-1. **Authentication:** Implement secure signup, login, and user profile management.
-2. **Group Management:** Allow users to create groups, invite registered users, and manage group membership.
-3. **Expense Tracking:** Support equal, exact-amount, and percentage-based expense splitting.
-4. **Balance Calculation:** Calculate individual and group-wise net balances to show who owes whom.
-5. **Smart Settle-Up:** Implement a greedy debt-simplification algorithm to minimize the number of transactions required to settle outstanding balances.
-6. **Settlement History:** Allow users to record completed settlements and view their history.
-7. **Dashboard & Deployment:** Build a responsive dashboard with expense summaries and analytics, test the application, and deploy it.
+```
+VITE_SUPABASE_ANON_KEY=
+VITE_SUPABASE_URL=
+```
 
-## Project Goal
+3. Install and start:
 
-The goal is to build a reliable, user-friendly expense management platform tailored to the shared-living experience of IIT Roorkee students while learning and applying full-stack development concepts.
+```
+npm install
+npm run dev
+```
+
+## Limitations
+- Payments are only recorded; no money moves.
+- Invitations appear inside the app; no email is sent.
+- Expenses cannot be edited, only deleted and added again.
